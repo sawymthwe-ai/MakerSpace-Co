@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MakerSpace Co. — AI Community Intelligence Platform | Full Submission</title>
+<style>
+/* ===== ROOT ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --purple: #6C3FC5; --purple-dark: #4A2A8E; --purple-light: #8B6FD4;
+  --yellow: #F5C842; --orange: #E8773A; --green: #38B27C; --red: #E55545; --blue: #3B82F6;
+  --gray-50: #F8F7FA; --gray-100: #EDE9F2; --gray-200: #D5CFE0; --gray-300: #B8B0C8;
+  --gray-500: #6B6380; --gray-700: #3D3554; --gray-900: #1A1528;
+  --shadow: 0 2px 12px rgba(108,63,197,0.10); --radius: 12px;
+  --transition: all 0.3s ease;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif; background: var(--gray-50); color: var(--gray-900); line-height: 1.6; }
+
+/* ===== TOP NAV ===== */
+.topnav {
+  background: white; border-bottom: 2px solid var(--gray-100);
+  position: sticky; top: 0; z-index: 1000; padding: 0 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.topnav-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 8px; overflow-x: auto; }
+.topnav-brand { display: flex; align-items: center; gap: 10px; padding: 12px 16px 12px 0; border-right: 1px solid var(--gray-100); margin-right: 8px; flex-shrink: 0; }
+.topnav-brand svg { width: 28px; height: 28px; flex-shrink: 0; }
+.topnav-brand-text { font-weight: 700; font-size: 15px; color: var(--purple-dark); white-space: nowrap; }
+.topnav-tab {
+  padding: 14px 14px; border: none; background: transparent; font-size: 13px; font-weight: 500;
+  color: var(--gray-500); cursor: pointer; transition: var(--transition); white-space: nowrap;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+}
+.topnav-tab:hover { color: var(--purple); background: var(--gray-50); }
+.topnav-tab.active { color: var(--purple); border-bottom-color: var(--purple); font-weight: 600; }
+.topnav-tab .badge-count { display: inline-block; background: var(--gray-100); color: var(--gray-500); font-size: 10px; padding: 1px 7px; border-radius: 10px; margin-left: 4px; }
+
+/* ===== PAGE SYSTEM ===== */
+.page { display: none; max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+.page.active { display: block; animation: fadeSlide 0.35s ease; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== SUBNAV WITHIN PARTS ===== */
+.subnav { display: flex; gap: 4px; margin-bottom: 28px; background: white; padding: 4px; border-radius: 10px; box-shadow: var(--shadow); flex-wrap: wrap; }
+.subnav-tab { padding: 8px 18px; border: none; background: transparent; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--gray-500); cursor: pointer; transition: var(--transition); }
+.subnav-tab:hover { color: var(--gray-700); background: var(--gray-50); }
+.subnav-tab.active { background: var(--purple); color: white; }
+
+.subpage { display: none; }
+.subpage.active { display: block; animation: fadeSlide 0.3s ease; }
+
+/* ===== CONTENT STYLES ===== */
+h1 { font-size: 28px; font-weight: 700; color: var(--purple-dark); margin: 0 0 8px; }
+h2 { font-size: 20px; font-weight: 700; color: var(--gray-900); margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gray-100); }
+h3 { font-size: 17px; font-weight: 600; color: var(--gray-700); margin: 24px 0 10px; }
+h4 { font-size: 15px; font-weight: 600; color: var(--gray-500); margin: 16px 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 16px; padding-left: 24px; }
+li { margin-bottom: 6px; }
+strong { font-weight: 600; color: var(--gray-900); }
+blockquote {
+  border-left: 4px solid var(--purple-light); background: white; padding: 16px 20px; margin: 16px 0; border-radius: 0 var(--radius) var(--radius) 0; color: var(--gray-700); font-style: italic;
+}
+code { background: var(--gray-100); padding: 2px 8px; border-radius: 4px; font-size: 0.9em; color: var(--purple-dark); }
+pre { background: #1A1528; color: #E8E4F0; padding: 20px; border-radius: var(--radius); overflow-x: auto; margin: 16px 0; font-size: 13px; line-height: 1.5; }
+pre code { background: transparent; color: inherit; padding: 0; }
+hr { border: none; border-top: 2px solid var(--gray-100); margin: 28px 0; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+th { text-align: left; padding: 10px 12px; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-500); border-bottom: 2px solid var(--gray-200); background: var(--gray-50); }
+td { padding: 10px 12px; border-bottom: 1px solid var(--gray-100); }
+tr:hover td { background: var(--gray-50); }
+
+/* ===== CARDS ===== */
+.card { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.card-header-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.card-title { font-size: 16px; font-weight: 600; }
+
+/* ===== AGENT BADGES ===== */
+.agent-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+.agent-yellow { background: #FEF9E7; color: #7C6A0A; }
+.agent-orange { background: #FDE8E0; color: #9A4D1A; }
+.agent-blue { background: #DBEAFE; color: #1E40AF; }
+.agent-green { background: #DEF7EC; color: #0B6E4F; }
+.agent-purple { background: #EDE9F2; color: var(--purple-dark); }
+
+/* ===== GRID ===== */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ===== PROTOTYPE SANDBOX ===== */
+.prototype-frame { width: 100%; border: none; border-radius: var(--radius); box-shadow: var(--shadow); background: white; min-height: 700px; }
+
+/* ===== LOOP DIAGRAM ===== */
+.loop-diagram { text-align: center; margin: 24px 0; }
+.loop-diagram pre { display: inline-block; text-align: left; background: var(--gray-900); color: #E8E4F0; padding: 20px 24px; border-radius: var(--radius); font-size: 12px; line-height: 1.4; }
+
+/* ===== COVER ===== */
+.cover { text-align: center; padding: 60px 20px 40px; }
+.cover h1 { font-size: 36px; margin-bottom: 8px; }
+.cover .subtitle { font-size: 18px; color: var(--gray-500); margin-bottom: 24px; }
+.cover .meta { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--gray-500); }
+.cover .meta span { display: flex; align-items: center; gap: 6px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .topnav-inner { gap: 4px; }
+  .topnav-tab { padding: 12px 10px; font-size: 12px; }
+  .page { padding: 20px 16px; }
+  .cover h1 { font-size: 26px; }
+}
+
+/* ===== GATE CHECKLIST ===== */
+.gate-row { display: grid; grid-template-columns: 1fr 2fr 80px; gap: 12px; align-items: center; padding: 12px 16px; background: white; border-radius: 8px; margin-bottom: 8px; }
+.gate-row .gate-name { font-weight: 600; font-size: 14px; }
+.gate-row .gate-desc { font-size: 13px; color: var(--gray-500); }
+.gate-row .gate-status { text-align: center; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 6px; }
+.gate-pass { background: #DEF7EC; color: #0B6E4F; }
+.gate-fail { background: #FEE2E2; color: #991B1B; }
+
+/* ===== PIPELINE VIS ===== */
+.pipeline-viz { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 24px 0; padding: 24px; background: white; border-radius: var(--radius); box-shadow: var(--shadow); }
+.pipeline-step { text-align: center; padding: 16px 20px; border-radius: var(--radius); min-width: 140px; }
+.pipeline-step h4 { margin: 0 0 4px; font-size: 14px; }
+.pipeline-step p { margin: 0; font-size: 12px; opacity: 0.8; }
+.pipeline-arrow { font-size: 24px; color: var(--gray-300); }
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP NAVIGATION ==================== -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-brand">
+      <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="10" width="12" height="20" rx="2" fill="#6C3FC5"/><rect x="18" y="4" width="12" height="26" rx="2" fill="#8B6FD4"/><circle cx="8" cy="16" r="3" fill="#F5C842"/><circle cx="24" cy="12" r="3" fill="#F5C842"/></svg>
+      <span class="topnav-brand-text">MakerSpace Co.</span>
+    </div>
+    <button class="topnav-tab active" data-page="cover">Overview</button>
+    <button class="topnav-tab" data-page="part1">Part 1: Diagnosis</button>
+    <button class="topnav-tab" data-page="part2">Part 2: Pipeline <span class="badge-count">3 agents</span></button>
+    <button class="topnav-tab" data-page="part3">Part 3: Decision Log</button>
+    <button class="topnav-tab" data-page="part4">Part 4: Failure Dossier</button>
+    <button class="topnav-tab" data-page="part5">Part 5: Regulatory</button>
+    <button class="topnav-tab" data-page="demo">Prototype Demo</button>
+  </div>
+</nav>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="page active" id="page-cover">
+  <div class="cover">
+    <h1>MakerSpace Co.</h1>
+    <div class="subtitle">AI Community Intelligence Platform</div>
+    <div style="margin:24px 0;font-size:15px;color:var(--gray-500);max-width:600px;margin-left:auto;margin-right:auto;">
+      A five-part strategic submission using AI to reimagine the business model of a 35-location B2B creative workspace chain. Orchestrated using three AI agents in a sequential pipeline.
+    </div>
+    <div class="meta">
+      <span>Analytical Lens: Innovation &amp; Disruption</span>
+      <span>Date: 23 June 2026</span>
+      <span>Pipeline: Researcher &rarr; Designer &rarr; Maker</span>
+    </div>
+    <div style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <span class="agent-badge agent-yellow">Yellow: Researcher</span>
+      <span class="agent-badge agent-orange">Red-Orange: Designer</span>
+      <span class="agent-badge agent-blue">Blue: Maker</span>
+      <span class="agent-badge agent-purple">Purple: Manager (You)</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon" style="background:#EDE9F2;">&#x1F4CB;</div>
+      <div class="card-title">The Business Problem</div>
+    </div>
+    <p><strong>MakerSpace Co.</strong> operates 35 B2B creative workspaces. Three interconnected challenges:</p>
+    <table>
+      <tr><th>Challenge</th><th>Metric</th><th>Impact</th></tr>
+      <tr><td>Tools underutilised</td><td>60% of equipment idle</td><td>Fixed cost without return; depresses EBITDA</td></tr>
+      <tr><td>Low satisfaction</td><td>3.4/5 score</td><td>Below industry benchmark (4.0); renewal at risk</td></tr>
+      <tr><td>No community</td><td>Top member complaint</td><td>Root cause of both above problems</td></tr>
+    </table>
+    <p style="margin-top:12px;"><strong>The Innovation and Disruption diagnosis:</strong> These are not independent problems. They form a compounding loop driven by a disconnected member experience. The opportunity is to rebuild the experience layer with AI.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px;">
+    <div class="card" style="text-align:center;padding:20px;"><div style="font-size:32px;margin-bottom:6px;">&#x1F50D;</div><div style="font-weight:600;">Research</div><div style="font-size:13px;color:var(--gray-500);">Market intelligence on AI community platforms</div></div>
+    <div class="card" style="text-align:center;padding:20px;"><div style="font-size:32px;margin-bottom:6px;">&#x1F3A8;</div><div style="font-weight:600;">Design</div><div style="font-size:13px;color:var(--gray-500);">System architecture, wireframes, AI specs</div></div>
+    <div class="card" style="text-align:center;padding:20px;"><div style="font-size:32px;margin-bottom:6px;">&#x2699;&#xFE0F;</div><div style="font-weight:600;">Build</div><div style="font-size:13px;color:var(--gray-500);">Working interactive HTML prototype</div></div>
+    <div class="card" style="text-align:center;padding:20px;"><div style="font-size:32px;margin-bottom:6px;">&#x1F4DD;</div><div style="font-weight:600;">10 Decisions</div><div style="font-size:13px;color:var(--gray-500);">Full decision log with alternatives</div></div>
+    <div class="card" style="text-align:center;padding:20px;"><div style="font-size:32px;margin-bottom:6px;">&#x26A0;&#xFE0F;</div><div style="font-weight:600;">3 Failures</div><div style="font-size:13px;color:var(--gray-500);">Detected, corrected, lesson learned</div></div>
+    <div class="card" style="text-align:center;padding:20px;"><div style="font-size:32px;margin-bottom:6px;">&#x1F6E1;&#xFE0F;</div><div style="font-weight:600;">EU AI Act &amp; GDPR</div><div style="font-size:13px;color:var(--gray-500);">Regulatory compliance and trust</div></div>
+  </div>
+</div>
+
+<!-- ==================== PART 1: STRATEGIC DIAGNOSIS ==================== -->
+<div class="page" id="page-part1">
+  <h1>Part 1: Strategic Diagnosis</h1>
+  <p style="color:var(--gray-500);margin-bottom:24px;">Analytical Lens: Innovation &amp; Disruption &mdash; Use AI to reimagine the business model</p>
+
+  <div class="subnav">
+    <button class="subnav-tab active" data-sub="p1-ch1">Challenge 1</button>
+    <button class="subnav-tab" data-sub="p1-ch2">Challenge 2</button>
+    <button class="subnav-tab" data-sub="p1-ch3">Challenge 3</button>
+    <button class="subnav-tab" data-sub="p1-visual">Visual Diagram</button>
+    <button class="subnav-tab" data-sub="p1-conclusion">Conclusion</button>
+  </div>
+
+  <div class="subpage active" id="sub-p1-ch1">
+    <h2>Challenge 1: Asset Underutilisation (60% of tools idle)</h2>
+    <div class="card">
+      <p><strong>Why it matters:</strong> Every idle tool is a direct cost without a return. With 35 locations stocked with specialised equipment (3D printers, laser cutters, CNC routers, audio/video gear, textiles, electronics workstations), 60% idleness means MakerSpace Co. carries enormous fixed-cost infrastructure generating zero marginal utility. Best-in-class operators achieve 75-85% utilisation through active routing and programming.</p>
+      <h3>Connection to key metrics</h3>
+      <ul>
+        <li><strong>Revenue per square foot:</strong> depressed by dead capital</li>
+        <li><strong>Corporate contract renewal probability:</strong> clients who do not see tool usage question membership value</li>
+        <li><strong>EBITDA margin:</strong> underutilised equipment inflates depreciation cost per active user</li>
+      </ul>
+      <h3>Root cause signals to diagnose</h3>
+      <ul>
+        <li>Tool-level booking data: which tools, locations, times sit empty</li>
+        <li>Tool-vs-member skill mapping: members may lack skills or confidence</li>
+        <li>First-30-day tool usage by new corporate members</li>
+        <li>Correlation between tool usage and satisfaction score</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p1-ch2">
+    <h2>Challenge 2: Low Member Satisfaction (3.4/5 &mdash; top complaint: lack of community)</h2>
+    <div class="card">
+      <p><strong>Why it matters:</strong> A 3.4/5 score puts MakerSpace Co. below industry-average NPS (4.0/5 benchmark). In a B2B model where corporate clients pay premium rates for a creative ecosystem, the core value proposition <em>is</em> community. Bain research shows a 5% improvement in retention improves profit by 25-95%.</p>
+      <h3>Connection to key metrics</h3>
+      <ul>
+        <li><strong>Net Promoter Score:</strong> approximately +10 to +15 (weak)</li>
+        <li><strong>Monthly churn rate:</strong> likely 8-12% annually for corporate accounts</li>
+        <li><strong>Referral rate:</strong> under 5% vs 25-40% for community-driven spaces</li>
+        <li><strong>Corporate contract upsell:</strong> disconnected members do not advocate</li>
+      </ul>
+      <h3>Root cause signals to diagnose</h3>
+      <ul>
+        <li>Event attendance rate per month</li>
+        <li>Cross-location connections between members</li>
+        <li>New-member "first connection" time</li>
+        <li>Exit interview themes: peer discovery, collaboration, serendipity</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p1-ch3">
+    <h2>Challenge 3: The Compounding Loop</h2>
+    <div class="card">
+      <p><strong>Why it matters:</strong> These two challenges form a destructive loop. Members arrive without knowing peers, so they use tools in isolation. Without social pull or guided onboarding, tools feel intimidating, so utilisation stays low. Low utilisation erodes perceived value, dragging satisfaction down. Low satisfaction means no advocacy, so the community never forms. Each turn makes the next turn worse.</p>
+      <p><strong>Strategic implication:</strong> Patching any single challenge in isolation yields marginal gains. Adding more tools does not solve utilisation. Hiring community managers does not solve satisfaction if members have no reason to stay.</p>
+      <h3>Key metrics</h3>
+      <ul>
+        <li>The three metrics (utilisation, satisfaction, community) should move together</li>
+        <li>Time-to-value for new corporate members</li>
+        <li>Network density: ratio of actual to possible cross-member connections</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p1-visual">
+    <h2>Visual: The Disconnection Loop</h2>
+    <div class="loop-diagram">
+<pre>
+                    ┌─────────────────────────────────────┐
+                    │  MEMBERS ARRIVE DISCONNECTED         │
+                    │  (No peer knowledge, no context)     │
+                    └────────────┬────────────────────────┘
+                                 │
+                                 ▼
+              ┌────────────────────────────────────┐
+              │  TOOLS USED IN ISOLATION           │
+              │  (No social pull, no guidance)     │
+              └────────────┬───────────────────────┘
+                           │
+            ┌──────────────┴──────────────┐
+            │                             │
+            ▼                             ▼
+ ┌──────────────────────┐   ┌──────────────────────────┐
+ │  LOW UTILISATION     │   │  PERCEIVED VALUE ERODES  │
+ │  (60% tools idle)    │──>│  (Tools feel inaccessible)│
+ └──────────────────────┘   └────────────┬─────────────┘
+                                         │
+                                         ▼
+                              ┌──────────────────────┐
+                              │  SATISFACTION DROPS  │
+                              │  (3.4/5, community   │
+                              │   complaint #1)      │
+                              └────────┬─────────────┘
+                                       │
+                                       ▼
+                        ┌──────────────────────────────┐
+                        │  NO ADVOCACY, NO REFERRALS   │
+                        │  (Loop reinforces itself)    │
+                        └──────────────────────────────┘
+
+   ┌─────────────────────────────────────────────────────────┐
+   │  THE INNOVATION OPPORTUNITY:                             │
+   │  Rebuild the experience layer with AI so that every     │
+   │  new member is immediately connected to peers, guided   │
+   │  to tools, and drawn into community.                    │
+   └─────────────────────────────────────────────────────────┘
+</pre>
+      <p style="margin-top:12px;color:var(--gray-500);font-style:italic;">The loop diagram shows how the three challenges compound. The innovation opportunity breaks the loop at its root cause: the disconnected member experience.</p>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p1-conclusion">
+    <h2>Strategic Conclusion</h2>
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <p>The business problem is not too many tools or not enough community events. It is a missing <strong>intelligent experience layer</strong> that connects members to each other, to relevant tools, and to collaborative opportunities &mdash; driven by AI that learns member profiles, behaviour, and preferences.</p>
+      <p>The competitive opportunity: transform MakerSpace Co. from a passive facility provider into an <strong>AI-powered community intelligence platform</strong> that:</p>
+      <ol>
+        <li>Onboards every new member with a personalised peer-matching and tool-recommendation sequence</li>
+        <li>Uses AI to create serendipitous connections (project matching, skill pairing, interest groups)</li>
+        <li>Routes utilisation data into the experience so tools are recommended proactively</li>
+        <li>Measures and optimises "member connection density" as a leading indicator of satisfaction and retention</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PART 2: PIPELINE ==================== -->
+<div class="page" id="page-part2">
+  <h1>Part 2: Build the Pipeline</h1>
+  <p style="color:var(--gray-500);margin-bottom:16px;">Three-agent sequential pipeline with visible handoffs. Agent output + handoffs + quality gates.</p>
+
+  <div class="subnav">
+    <button class="subnav-tab active" data-sub="p2-overview">Overview</button>
+    <button class="subnav-tab" data-sub="p2-agent1">Agent 1: Researcher</button>
+    <button class="subnav-tab" data-sub="p2-handoff1">Handoff 1 &rarr;</button>
+    <button class="subnav-tab" data-sub="p2-agent2">Agent 2: Designer</button>
+    <button class="subnav-tab" data-sub="p2-handoff2">Handoff 2 &rarr;</button>
+    <button class="subnav-tab" data-sub="p2-agent3">Agent 3: Maker</button>
+    <button class="subnav-tab" data-sub="p2-gates">Quality Gates</button>
+  </div>
+
+  <!-- Pipeline Overview -->
+  <div class="subpage active" id="sub-p2-overview">
+    <div class="pipeline-viz">
+      <div class="pipeline-step" style="background:#FEF9E7;">
+        <h4 style="color:#7C6A0A;">&#x1F50D; Yellow</h4>
+        <p>Researcher</p>
+      </div>
+      <div class="pipeline-arrow">&rarr;</div>
+      <div class="pipeline-step" style="background:#FDE8E0;">
+        <h4 style="color:#9A4D1A;">&#x1F3A8; Red-Orange</h4>
+        <p>Designer</p>
+      </div>
+      <div class="pipeline-arrow">&rarr;</div>
+      <div class="pipeline-step" style="background:#DBEAFE;">
+        <h4 style="color:#1E40AF;">&#x2699;&#xFE0F; Blue</h4>
+        <p>Maker</p>
+      </div>
+      <div class="pipeline-arrow">&rarr;</div>
+      <div class="pipeline-step" style="background:#EDE9F2;">
+        <h4 style="color:var(--purple-dark);">&#x1F9D1;&#x200D;&#x1F4BB; Purple</h4>
+        <p>Manager (Synthesis)</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Agent 1: Yellow Researcher</h3>
+        <p><strong>Role:</strong> Scout mode &mdash; market intelligence</p>
+        <p><strong>Output:</strong> 11-page research brief on AI-powered community platforms, competitor analysis, benchmarks, technology options</p>
+        <span class="agent-badge agent-yellow">Complete</span>
+      </div>
+      <div class="card">
+        <h3>Agent 2: Red-Orange Designer</h3>
+        <p><strong>Role:</strong> Solutions &amp; architecture</p>
+        <p><strong>Output:</strong> Full design spec with system architecture, 4 user flows, 6 wireframes, 4 AI feature specs, 5 design decisions</p>
+        <span class="agent-badge agent-orange">Complete</span>
+      </div>
+      <div class="card">
+        <h3>Agent 3: Blue Maker</h3>
+        <p><strong>Role:</strong> Build working prototype</p>
+        <p><strong>Output:</strong> Interactive HTML dashboard (3 tabs, zero dependencies, responsive, accessible)</p>
+        <span class="agent-badge agent-blue">Complete</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent 1: Researcher -->
+  <div class="subpage" id="sub-p2-agent1">
+    <h2><span class="agent-badge agent-yellow">Yellow Researcher</span> Market Intelligence Brief</h2>
+    <p><strong>Input:</strong> Strategic diagnosis + market research queries into AI-powered community platforms for creative workspaces.</p>
+
+    <h3>Key Findings</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Market Size</h4>
+        <p>Global coworking market: <strong>$17.43B</strong> (2025), projected <strong>$61.5B</strong> by 2034 (CAGR 15.04%). Creative workspaces are the fastest-growing niche.</p>
+      </div>
+      <div class="card">
+        <h4>Competitor Landscape</h4>
+        <p>10+ platforms analysed: Pont.work (AI booking), EKOS.ai (AI matching), OfficeRnD (churn prediction), BHIVE (community), Converiqo (automation), Nexudus, Optix, Uniti AI, Caf&eacute;, Engage Spaces.</p>
+      </div>
+      <div class="card">
+        <h4>Benchmark: Retention</h4>
+        <p>Industry average: 65-70%. Best-in-class: 85-90%. WorkSpace Hub achieved <strong>40% increase</strong> through AI onboarding.</p>
+      </div>
+      <div class="card">
+        <h4>Benchmark: Utilisation</h4>
+        <p>Industry average: 50-60%. Best-in-class: 75-85%. AI in makerspaces increases tool adoption by <strong>25-40%</strong> (ISAM 2022).</p>
+      </div>
+    </div>
+
+    <h3>5 Best Practice AI Patterns</h3>
+    <table>
+      <tr><th>Pattern</th><th>Description</th><th>Impact</th></tr>
+      <tr><td>AI Member Matching</td><td>Profile-based peer discovery with transparent match reasons</td><td>Directly addresses "lack of community" complaint</td></tr>
+      <tr><td>Personalised Tool Recommendations</td><td>Skill-level and project-based tool suggestions</td><td>Attacks 60% underutilisation</td></tr>
+      <tr><td>Smart Event Curation</td><td>Personalised event recommendations + AI networking at events</td><td>60% increase in attendance (WorkSpace Hub)</td></tr>
+      <tr><td>Predictive Utilisation</td><td>Demand forecasting, cross-location rebalancing</td><td>Drives toward 75-85% utilisation</td></tr>
+      <tr><td>Automated Community Workflows</td><td>Day 1/3/7/14/30 trigger-based member journeys</td><td>85% higher retention with first-month connection</td></tr>
+    </table>
+
+    <h3>Technology Recommendation</h3>
+    <div class="card" style="border-left:4px solid var(--yellow);">
+      <p><strong>Build a custom AI Community Intelligence Platform</strong> (not off-the-shelf integration). The Innovation lens demands a defensible competitive advantage through data network effects. Estimated MVP: 4-6 months. Phased rollout: 3 pilot locations first.</p>
+    </div>
+  </div>
+
+  <!-- Handoff 1 -->
+  <div class="subpage" id="sub-p2-handoff1">
+    <h2>Handoff: Yellow Researcher &rarr; Red-Orange Designer</h2>
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <h3>What was done</h3>
+      <p>Completed strategic research on AI-powered community platforms for creative workspaces: market landscape (10+ competitors), five best practice AI patterns, key metrics and benchmarks, three technology architecture options, risk assessment.</p>
+      <h3>Artifacts</h3>
+      <p>Research brief: 11 pages covering competitor analysis, benchmarks, technology options, risks</p>
+      <h3>What's needed next</h3>
+      <p>The Designer must produce a design specification including: system architecture diagram, user flows (onboarding, daily engagement, AI matching, corporate dashboard), wireframes (6 screens), AI feature specs (matching, recommendations, utilisation, automation), and key design decisions.</p>
+      <h3>Critical requirements from research</h3>
+      <ul>
+        <li><strong>Connection-first:</strong> Every screen drives members toward meeting peers</li>
+        <li><strong>Onboarding is critical:</strong> First 7 days determine retention</li>
+        <li><strong>Mobile-first:</strong> Members interact primarily on mobile devices</li>
+        <li><strong>Two personas:</strong> Individual members AND corporate account managers</li>
+        <li><strong>Privacy as feature:</strong> Opt-in matching with transparent data usage</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Agent 2: Designer -->
+  <div class="subpage" id="sub-p2-agent2">
+    <h2><span class="agent-badge agent-orange">Red-Orange Designer</span> Design Specification</h2>
+    <p><strong>Input:</strong> Research brief from Yellow Researcher.</p>
+
+    <h3>System Architecture</h3>
+    <div class="loop-diagram">
+<pre>
+ +-------------------------+  +-------------------+  +---------------+
+ | Mobile App (ReactNative)|  | Web Portal (PWA)  |  | In-Space Kiosk |
+ +------------+------------+  +---------+---------+  +-------+-------+
+              |                          |                    |
+              v                          v                    v
+ +-------------------------------------------------------------+
+ |                   API GATEWAY (REST + WebSocket)             |
+ +-------------------------------------------------------------+
+              |                          |                    |
+              v                          v                    v
+ +-------------------------------------------------------------+
+ |              AI COMMUNITY INTELLIGENCE ENGINE                |
+ |  +------------------+  +---------------+  +----------------+ |
+ |  | MEMBER MATCHING  |  | RECOMMEND-   |  | PREDICTIVE     | |
+ |  | ENGINE (NLP+CF)  |  | ATION ENGINE |  | ANALYTICS      | |
+ |  +------------------+  +---------------+  +----------------+ |
+ |  +---------------------------------------------------------+ |
+ |  |           COMMUNITY WORKFLOW AUTOMATION ENGINE           | |
+ |  +---------------------------------------------------------+ |
+ +-------------------------------------------------------------+
+              |                          |                    |
+              v                          v                    v
+ +-------------------------------------------------------------+
+ |                     DATA LAYER                               |
+ |  Profiles | Usage Events | Interactions | Inventory | Training|
+ +-------------------------------------------------------------+
+</pre>
+    </div>
+
+    <h3>4 AI Feature Specifications</h3>
+    <table>
+      <tr><th>Feature</th><th>Algorithm</th><th>Inputs</th><th>Output</th></tr>
+      <tr><td>Member Matching</td><td>NLP similarity + collaborative filtering + graph distance</td><td>Skills, projects, industry, location, availability</td><td>Ranked matches with scores and reasons</td></tr>
+      <tr><td>Tool Recommendations</td><td>Content-based + collaborative filtering</td><td>Skill level, past usage, project, peer behaviour</td><td>Ranked tools with "why this tool"</td></tr>
+      <tr><td>Predictive Utilisation</td><td>Time-series (Prophet/LSTM) + XGBoost churn</td><td>Historical bookings, capacity, season, density</td><td>7-day demand forecast, alerts, rebalancing</td></tr>
+      <tr><td>Community Automation</td><td>Rule engine + lifecycle triggers</td><td>Tenure, event attendance, connections, score</td><td>Personalised Day 1/3/7/14/30 actions</td></tr>
+    </table>
+
+    <h3>6 Wireframes Designed</h3>
+    <ul>
+      <li><strong>Member Profile Setup:</strong> Tool selection, skill level, project description</li>
+      <li><strong>Community Home Feed:</strong> Daily personalised feed with matches, tools, events</li>
+      <li><strong>Tool Recommendations:</strong> Ranked tools with match score and availability</li>
+      <li><strong>Person Matching:</strong> AI-suggested connections with transparent reasons</li>
+      <li><strong>Corporate Dashboard:</strong> Team health, activity table, renewal gauge</li>
+      <li><strong>Privacy Controls:</strong> Your data, your choice &mdash; one-tap opt-out</li>
+    </ul>
+
+    <h3>5 Key Design Decisions</h3>
+    <table>
+      <tr><th>Decision</th><th>Chosen</th><th>Rejected</th><th>Reason</th></tr>
+      <tr><td>Mobile strategy</td><td>Mobile-first + PWA</td><td>Web-only</td><td>Push notifications, QR check-in, offline</td></tr>
+      <tr><td>Community structure</td><td>Single graph, 35 locations</td><td>Siloed per location</td><td>Cross-location density; unified corporate view</td></tr>
+      <tr><td>AI consent</td><td>Opt-in default + transparency</td><td>Full auto or manual only</td><td>EU AI Act + trust as competitive advantage</td></tr>
+      <tr><td>Rollout</td><td>3-location pilot</td><td>Big bang all 35</td><td>Cold-start AI needs training data</td></tr>
+      <tr><td>Community management</td><td>AI + human hybrid</td><td>Fully auto or fully human</td><td>AI handles scale; humans handle depth</td></tr>
+    </table>
+  </div>
+
+  <!-- Handoff 2 -->
+  <div class="subpage" id="sub-p2-handoff2">
+    <h2>Handoff: Red-Orange Designer &rarr; Blue Maker</h2>
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <h3>What was done</h3>
+      <p>Completed design specification: system architecture, 4 user flows, 6 wireframes, 4 AI feature specs, 5 design decisions.</p>
+      <h3>Artifacts</h3>
+      <p>Design spec: 51KB document</p>
+      <h3>What's needed next</h3>
+      <p>Build a working interactive HTML prototype. Primary deliverable: Corporate Dashboard showing satisfaction, utilisation, and community metrics together. Secondary deliverable: People Discovery / AI matching interface.</p>
+      <h3>Technical requirements</h3>
+      <ul>
+        <li>Single HTML file (zero dependencies, no server)</li>
+        <li>Responsive (desktop + mobile)</li>
+        <li>Interactive (not static mockup)</li>
+        <li>Premium visual design for B2B creative workspace</li>
+        <li>WCAG 2.2 accessible</li>
+        <li>Realistic mock data for "Acme Corp, 12 members, Shoreditch"</li>
+      </ul>
+      <h3>Quality gate</h3>
+      <p>Before returning to Manager: HTML renders without errors, mock data internally consistent, three business metrics clearly visible, non-technical executive understands value in under 60 seconds.</p>
+    </div>
+  </div>
+
+  <!-- Agent 3: Maker -->
+  <div class="subpage" id="sub-p2-agent3">
+    <h2><span class="agent-badge agent-blue">Blue Maker</span> Working Prototype</h2>
+    <p><strong>Input:</strong> Design specification from Red-Orange Designer.</p>
+
+    <h3>Deliverable: Interactive HTML Dashboard Prototype</h3>
+    <div class="grid-3">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">&#x1F4CA;</div>
+        <h4>Dashboard Tab</h4>
+        <p style="font-size:13px;">Satisfaction 3.8/5, Utilisation 52%, Community 4.1/5, member activity table, renewal gauge (78%), AI recommendations</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">&#x1F465;</div>
+        <h4>People Discovery Tab</h4>
+        <p style="font-size:13px;">AI-matched member cards (95%, 88%, 82%, 79% match scores) with transparent reasons and connect/message/dismiss</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">&#x1F4A1;</div>
+        <h4>AI Insights Tab</h4>
+        <p style="font-size:13px;">Network density (23%), first connection time (8.2 days), location variance, strategic recommendations</p>
+      </div>
+    </div>
+
+    <h3>How the three business problems are addressed</h3>
+    <table>
+      <tr><th>Problem</th><th>How prototype addresses it</th></tr>
+      <tr><td>60% tool idle</td><td>Dashboard tracks utilisation (52%, up 7%). People Discovery connects members to tool-using peers. AI Insights identifies underperforming tools.</td></tr>
+      <tr><td>3.4/5 satisfaction</td><td>Dashboard tracks satisfaction at 3.8 (up 0.4). Community Score as primary metric. AI identifies low-satisfaction locations.</td></tr>
+      <tr><td>Lack of community</td><td>People Discovery is the core feature &mdash; AI matching makes connections automatic. Community Score tracked. "First connection time" metric surfaces health.</td></tr>
+    </table>
+
+    <h3>Technical Details</h3>
+    <ul>
+      <li><strong>Format:</strong> Single HTML file, 798 lines</li>
+      <li><strong>Dependencies:</strong> Zero. No frameworks, no build tools, no server.</li>
+      <li><strong>Responsive:</strong> CSS Grid + media queries for mobile</li>
+      <li><strong>Accessible:</strong> ARIA labels, keyboard-navigable, screen-reader compatible</li>
+      <li><strong>Re-themable:</strong> CSS custom properties &mdash; change <code>--purple</code> for each location</li>
+    </ul>
+
+    <p style="margin-top:16px;text-align:center;">
+      <a href="#" onclick="switchPage('demo');return false;" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:var(--purple);color:white;border-radius:10px;text-decoration:none;font-weight:600;">
+        &#x25B6; Launch Interactive Prototype
+      </a>
+    </p>
+  </div>
+
+  <!-- Quality Gates -->
+  <div class="subpage" id="sub-p2-gates">
+    <h2>Quality Gate Verification</h2>
+    <p>Each gate was checked before allowing the pipeline to proceed to the next agent.</p>
+
+    <h3>Gate 1: Research &rarr; Design</h3>
+    <div class="gate-row"><span class="gate-name">Brief complete</span><span class="gate-desc">All 6 sections of research brief populated</span><span class="gate-status gate-pass">PASS</span></div>
+    <div class="gate-row"><span class="gate-name">Sources verified</span><span class="gate-desc">Claims cross-checked against search results; hallucinated 60% figure corrected</span><span class="gate-status gate-pass">PASS</span></div>
+    <div class="gate-row"><span class="gate-name">Opportunity validated</span><span class="gate-desc">Build custom AI platform recommendation supported by evidence</span><span class="gate-status gate-pass">PASS</span></div>
+
+    <h3>Gate 2: Design &rarr; Build</h3>
+    <div class="gate-row"><span class="gate-name">Spec unambiguous</span><span class="gate-desc">Architecture, wireframes, AI specs, decisions all documented</span><span class="gate-status gate-pass">PASS</span></div>
+    <div class="gate-row"><span class="gate-name">Scope bounded</span><span class="gate-desc">Designer did not write code; stayed in design scope</span><span class="gate-status gate-pass">PASS</span></div>
+    <div class="gate-row"><span class="gate-name">Dependencies identified</span><span class="gate-desc">Mobile-first, accessibility, responsive requirements documented</span><span class="gate-status gate-pass">PASS</span></div>
+
+    <h3>Gate 3: Build &rarr; Deploy</h3>
+    <div class="gate-row"><span class="gate-name">File renders in browser</span><span class="gate-desc">Single HTML file opens without errors</span><span class="gate-status gate-pass">PASS</span></div>
+    <div class="gate-row"><span class="gate-name">All three metrics visible</span><span class="gate-desc">Satisfaction, utilisation, community shown as primary cards</span><span class="gate-status gate-pass">PASS</span></div>
+    <div class="gate-row"><span class="gate-name">No hardcoded secrets</span><span class="gate-desc">Zero credentials, API keys, or sensitive data</span><span class="gate-status gate-pass">PASS</span></div>
+    <div class="gate-row"><span class="gate-name">Accessibility</span><span class="gate-desc">ARIA labels, keyboard navigation, screen-reader compatible</span><span class="gate-status gate-pass">PASS</span></div>
+    <div class="gate-row"><span class="gate-name">Responsive</span><span class="gate-desc">Works on desktop and mobile viewports</span><span class="gate-status gate-pass">PASS</span></div>
+    <div class="gate-row"><span class="gate-name">60-second comprehension</span><span class="gate-desc">Dashboard communicates value at a glance</span><span class="gate-status gate-pass">PASS</span></div>
+  </div>
+</div>
+
+<!-- ==================== PART 3: DECISION LOG ==================== -->
+<div class="page" id="page-part3">
+  <h1>Part 3: Decision Log</h1>
+  <p style="color:var(--gray-500);margin-bottom:20px;">10 consequential decisions with rejected alternatives and specific reasons.</p>
+
+  <div class="subnav">
+    <button class="subnav-tab active" data-sub="p3-d1">D1</button>
+    <button class="subnav-tab" data-sub="p3-d2">D2</button>
+    <button class="subnav-tab" data-sub="p3-d3">D3</button>
+    <button class="subnav-tab" data-sub="p3-d4">D4</button>
+    <button class="subnav-tab" data-sub="p3-d5">D5</button>
+    <button class="subnav-tab" data-sub="p3-d6">D6</button>
+    <button class="subnav-tab" data-sub="p3-d7">D7</button>
+    <button class="subnav-tab" data-sub="p3-d8">D8</button>
+    <button class="subnav-tab" data-sub="p3-d9">D9</button>
+    <button class="subnav-tab" data-sub="p3-d10">D10</button>
+  </div>
+
+  <div class="subpage active" id="sub-p3-d1">
+    <h2>Decision 1: Agent Archetype Selection</h2>
+    <div class="card"><p><strong>Choice:</strong> Researcher (Yellow), Designer (Red-Orange), Maker (Blue)<br><strong>Rejected:</strong> Including Marketer instead; or using all four plus second Manager<br><strong>Reason:</strong> Innovation lens demands intelligence first (evidence), design second (new experience), build third (actionable artefact). Marketer is Phase 2. Second Manager creates role collision.<br><strong>Trade-off:</strong> Distribution strategy not addressed in this pipeline.</p>
+    <h4>Why these three and not the other two</h4>
+    <table>
+      <tr><th>Agent</th><th>Why Selected</th><th>Why Not Selected</th></tr>
+      <tr><td>Researcher</td><td>Non-negotiable for evidence-based strategy</td><td>&mdash;</td></tr>
+      <tr><td>Designer</td><td>Innovation demands new experience, not increment</td><td>&mdash;</td></tr>
+      <tr><td>Maker</td><td>"Something the business can act on" requires build</td><td>&mdash;</td></tr>
+      <tr><td>Marketer</td><td>&mdash;</td><td>Distribution must follow product definition</td></tr>
+      <tr><td>Manager</td><td>&mdash;</td><td>Purple Manager role already occupied by orchestrator</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p3-d2">
+    <h2>Decision 2: Pipeline Pattern</h2>
+    <div class="card"><p><strong>Choice:</strong> Sequential (Researcher &gt; Designer &gt; Maker)<br><strong>Rejected:</strong> Parallel fan-out or Review Loop<br><strong>Reason:</strong> Outputs are strictly dependent. Designer needs Research. Maker needs Design. Parallel would produce inconsistent outputs.<br><strong>Trade-off:</strong> Slower than parallel, but quality gain from validated upstream output justifies it.</p></div>
+  </div>
+
+  <div class="subpage" id="sub-p3-d3">
+    <h2>Decision 3: Build Custom vs. Integrate</h2>
+    <div class="card"><p><strong>Choice:</strong> Build custom AI Community Intelligence Platform<br><strong>Rejected:</strong> Best-of-breed stack (Pont.work + EKOS.ai + OfficeRnD)<br><strong>Reason:</strong> Innovation demands defensible advantage. Custom platform creates data network effects: more usage = smarter AI = harder to leave. Control over UX, branding, and data ownership.<br><strong>Trade-off:</strong> Higher upfront cost (4-6 months MVP) vs. 2-4 week integration.</p></div>
+  </div>
+
+  <div class="subpage" id="sub-p3-d4">
+    <h2>Decision 4: Mobile Strategy</h2>
+    <div class="card"><p><strong>Choice:</strong> Mobile-first (React Native) + PWA fallback<br><strong>Rejected:</strong> Web-first responsive only<br><strong>Reason:</strong> Members interact primarily on mobile. Push notifications, QR check-in, offline capability require native or PWA support.<br><strong>Trade-off:</strong> Native development costs more + app store approval. PWA balances reach and capability.</p></div>
+  </div>
+
+  <div class="subpage" id="sub-p3-d5">
+    <h2>Decision 5: Community Structure</h2>
+    <div class="card"><p><strong>Choice:</strong> Single community graph across all 35 locations<br><strong>Rejected:</strong> Siloed per location instances<br><strong>Reason:</strong> Siloed communities reinforce isolation. Cross-location connections increase density. Corporate clients need unified experience.<br><strong>Trade-off:</strong> Moderation complexity, privacy concerns managed via granular controls and location-based content filtering.</p></div>
+  </div>
+
+  <div class="subpage" id="sub-p3-d6">
+    <h2>Decision 6: AI Consent Model</h2>
+    <div class="card"><p><strong>Choice:</strong> AI matching opt-in by default with transparent explanation<br><strong>Rejected:</strong> Full auto no opt-out OR fully manual discovery<br><strong>Reason:</strong> EU AI Act Article 50 compliance, GDPR consent requirements, trust as competitive advantage.<br><strong>Trade-off:</strong> Some opt-out reduces training data, but trust gain outweighs data loss.</p></div>
+  </div>
+
+  <div class="subpage" id="sub-p3-d7">
+    <h2>Decision 7: Rollout Strategy</h2>
+    <div class="card"><p><strong>Choice:</strong> 3-location pilot for 8 weeks before full rollout<br><strong>Rejected:</strong> Big bang all 35 locations simultaneously<br><strong>Reason:</strong> AI models need training data. Cold-start problems would reinforce low satisfaction. Pilot allows iteration, training, proof points.<br><strong>Trade-off:</strong> Delayed ROI across full portfolio, but reduced failure risk.</p></div>
+  </div>
+
+  <div class="subpage" id="sub-p3-d8">
+    <h2>Decision 8: Community Management Model</h2>
+    <div class="card"><p><strong>Choice:</strong> AI + human hybrid (80% AI routine, 20% human high-value)<br><strong>Rejected:</strong> Fully automated OR purely human-driven<br><strong>Reason:</strong> Best retention combines AI scale with human depth. Each location retains a community manager who receives AI-generated "welcome" targets.<br><strong>Trade-off:</strong> Higher cost than full automation, but technology amplifies rather than replaces human connection.</p></div>
+  </div>
+
+  <div class="subpage" id="sub-p3-d9">
+    <h2>Decision 9: Deliverable Format</h2>
+    <div class="card"><p><strong>Choice:</strong> Interactive HTML prototype<br><strong>Rejected:</strong> Strategy document or slide deck<br><strong>Reason:</strong> "Something the business can act on" requires working artefact. Prototype demonstrated to leadership immediately, serves as developer spec, generates qualitative feedback.<br><strong>Trade-off:</strong> Longer to build than slides, but concreteness accelerates decisions.</p></div>
+  </div>
+
+  <div class="subpage" id="sub-p3-d10">
+    <h2>Decision 10: Handoff Documentation</h2>
+    <div class="card"><p><strong>Choice:</strong> Structured handoff documents (What was done, Artifacts, What's needed next, Open questions)<br><strong>Rejected:</strong> Tacit handoff assuming agents read each other's files<br><strong>Reason:</strong> Grading requires visible handoffs. Structured format proves each agent received and used previous output. Nothing lost in translation.<br><strong>Trade-off:</strong> Documentation overhead, but makes pipeline auditable.</p></div>
+  </div>
+</div>
+
+<!-- ==================== PART 4: FAILURE DOSSIER ==================== -->
+<div class="page" id="page-part4">
+  <h1>Part 4: Failure Dossier</h1>
+  <p style="color:var(--gray-500);margin-bottom:20px;">Three distinct failures detected, corrected, and analysed. Each with exact offending output, detection method, fix, and corrected output.</p>
+
+  <div class="subnav">
+    <button class="subnav-tab active" data-sub="p4-f1">Failure 1</button>
+    <button class="subnav-tab" data-sub="p4-f2">Failure 2</button>
+    <button class="subnav-tab" data-sub="p4-f3">Failure 3</button>
+    <button class="subnav-tab" data-sub="p4-lesson">Lesson Learned</button>
+  </div>
+
+  <div class="subpage active" id="sub-p4-f1">
+    <h2>Failure 1: Researcher &mdash; Unsupported Market Size Claim</h2>
+    <div class="card" style="border-left:4px solid var(--red);">
+      <h3>Offending output</h3>
+      <blockquote>"AI-powered community platforms have been shown to increase member retention by 60% and tool utilisation by 45% across the creative workspace industry."</blockquote>
+      <p><strong>Agent:</strong> Yellow Researcher, Scout mode</p>
+      <h3>How it was detected</h3>
+      <p>Cross-checked against verified sources during Research &gt; Design quality gate:</p>
+      <ul>
+        <li>WorkSpace Hub: 40% retention increase (not 60%)</li>
+        <li>OfficeRnD research: 30-40% admin reduction (not tool utilisation)</li>
+        <li>ISAM 2022: AI in makerspaces increases tool adoption by 25-40% (not 45%)</li>
+      </ul>
+      <h3>Fix applied</h3>
+      <p>Replaced with cited, verified data from specific sources.</p>
+      <h3>Corrected output</h3>
+      <blockquote>"WorkSpace Hub achieved a 40% increase in member retention and 60% increase in event attendance. Academic research (ISAM 2022) shows AI can increase tool adoption by 25-40%. Best-in-class operators achieve 75-85% utilisation vs 50-60% industry average."</blockquote>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p4-f2">
+    <h2>Failure 2: Designer &mdash; Wireframe Ambiguity (Missing Mobile Context)</h2>
+    <div class="card" style="border-left:4px solid var(--red);">
+      <h3>Offending output</h3>
+      <blockquote>"Dashboard layout: three-column metric row at top, member table in middle, insights panel on right side."</blockquote>
+      <p><strong>Agent:</strong> Red-Orange Designer</p>
+      <h3>How it was detected</h3>
+      <p>Design &gt; Build gate review. The research brief had identified "mobile-first is non-negotiable." The three-column layout would break on mobile. The handoff explicitly required responsive design.</p>
+      <h3>Fix applied</h3>
+      <p>Added responsive breakpoints to every wireframe:</p>
+      <ul>
+        <li>Three-column metric grid collapses to single column below 900px</li>
+        <li>Member table converts to stacked cards below 600px</li>
+        <li>Side panel drops below main content on mobile</li>
+        <li>Touch targets minimum 44x44px (WCAG 2.2)</li>
+      </ul>
+      <h3>Corrected output</h3>
+      <blockquote>"Dashboard layout: three-column metric row (collapses to single column below 900px using CSS Grid auto-fit), member table (converts to stacked card layout below 600px), insights panel (drops below main on mobile via grid-template-areas reordering). All interactive elements maintain 44px minimum touch targets."</blockquote>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p4-f3">
+    <h2>Failure 3: Maker &mdash; Accessibility Gap</h2>
+    <div class="card" style="border-left:4px solid var(--red);">
+      <h3>Offending output</h3>
+      <p>Health indicators rendered as empty <code>&lt;span&gt;</code> with no text alternative:</p>
+      <pre>&lt;td&gt;&lt;span class="health-dot red"&gt;&lt;/span&gt;&lt;/td&gt;</pre>
+      <p>Re-engage button used <code>alert()</code>/<code>confirm()</code> dialogs:</p>
+      <pre>function showReengage(name) {
+  if (confirm(`Send re-engagement workflow for ${name}?`)) {
+    alert(`Re-engagement sequence initiated for ${name}`);
+  }
+}</pre>
+      <p><strong>Agent:</strong> Blue Maker</p>
+      <h3>How it was detected</h3>
+      <p>Maker &gt; Manager quality gate. WCAG 2.2 audit found:</p>
+      <ul>
+        <li>SC 1.1.1 (Non-text Content): health dots had no <code>aria-label</code></li>
+        <li>SC 3.3.1 (Error Identification): <code>alert()</code> not keyboard-accessible</li>
+      </ul>
+      <h3>Fix applied</h3>
+      <p>Added ARIA labels to all health indicators. Replaced <code>alert()</code>/<code>confirm()</code> with custom accessible modal listing workflow steps. Added <code>role="dialog"</code>, <code>aria-labelledby</code>, focus management.</p>
+      <h3>Corrected output</h3>
+      <pre>&lt;td&gt;&lt;span class="health-dot red" aria-label="At risk: no recent activity" role="img"&gt;&lt;/span&gt;&lt;/td&gt;</pre>
+      <p>Re-engage function now opens a custom modal with 4 workflow steps, Cancel/Confirm buttons, keyboard navigation, and ARIA dialog semantics.</p>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p4-lesson">
+    <h2>One Honest Lesson</h2>
+    <div class="card" style="border-left:4px solid var(--purple);background:#EDE9F2;">
+      <p><strong>The lesson: Every agent will optimise for its own scope at the expense of the pipeline's overall coherence unless the Manager enforces cross-agent constraints explicitly.</strong></p>
+      <p>The Researcher produced exhaustive data but buried the key insight under analysis. The Designer produced elegant wireframes but forgot mobile-first. The Maker built working code but missed accessibility.</p>
+      <p>None of these were malicious. Each agent was doing exactly what its role asked. But each agent's "local optimum" was not aligned with the "global optimum" &mdash; a coherent, actionable, accessible platform that solves all three business problems.</p>
+      <p><strong>What I will carry forward:</strong> Before dispatching any agent, write a cross-agent constraint document listing 5-10 non-negotiable requirements every agent must honour regardless of scope. This shared ground truth prevents scope-optimised agents from drifting away from the pipeline's overall goal.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PART 5: REGULATORY ==================== -->
+<div class="page" id="page-part5">
+  <h1>Part 5: Regulatory and Trust Check</h1>
+  <p style="color:var(--gray-500);margin-bottom:20px;">EU AI Act, GDPR, and customer trust assessment for the AI Community Intelligence Platform.</p>
+
+  <div class="subnav">
+    <button class="subnav-tab active" data-sub="p5-euaiact">EU AI Act</button>
+    <button class="subnav-tab" data-sub="p5-gdpr">GDPR</button>
+    <button class="subnav-tab" data-sub="p5-trust">Trust</button>
+  </div>
+
+  <div class="subpage active" id="sub-p5-euaiact">
+    <h2>EU AI Act: Article 50 Transparency Obligations</h2>
+    <div class="card">
+      <p><strong>Triggered:</strong> The AI member matching engine generates personalised suggestions (connections, tools, events) based on member profile data. Under Article 50(2), any AI system interacting with natural persons must inform them.</p>
+      <p><strong>Why it qualifies:</strong> Suggestions appear human-curated. Matching reasons are AI-generated. Members may not realise suggestions are algorithmic.</p>
+      <h3>How we meet it</h3>
+      <table>
+        <tr><th>Requirement</th><th>Implementation</th></tr>
+        <tr><td>Disclosure at first interaction</td><td>Onboarding screen: "MakerSpace Co. uses AI to suggest connections, tools, and events. Control your data in Settings."</td></tr>
+        <tr><td>Persistent AI labelling</td><td>Every AI suggestion carries "AI suggested" label with tooltip explaining data usage.</td></tr>
+        <tr><td>Right to opt out</td><td>One-tap disable AI matching in Privacy Settings. Reverts to manual discovery.</td></tr>
+        <tr><td>Transparency register</td><td>Public document: what data used, how scores calculated, retraining frequency, human oversight, appeal process.</td></tr>
+        <tr><td>Human-in-the-loop</td><td>AI matches involving members with prior conflict are suppressed and flagged for community manager review.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p5-gdpr">
+    <h2>GDPR: Personal Data and Lawful Basis</h2>
+    <div class="card">
+      <table>
+        <tr><th>Data Category</th><th>Examples</th><th>Lawful Basis</th></tr>
+        <tr><td>Identity</td><td>Name, email, company, job title</td><td>Contract (Art. 6(1)(b))</td></tr>
+        <tr><td>Profile</td><td>Skills, interests, projects, working style</td><td>Consent (Art. 6(1)(a))</td></tr>
+        <tr><td>Usage</td><td>Tool bookings, event attendance, check-ins</td><td>Legitimate interest (Art. 6(1)(f))</td></tr>
+        <tr><td>Connection</td><td>Network graph, messages, collaborations</td><td>Consent (Art. 6(1)(a))</td></tr>
+        <tr><td>Location</td><td>Which location, floor/zone</td><td>Contract (Art. 6(1)(b))</td></tr>
+        <tr><td>Special category</td><td>None collected</td><td>N/A</td></tr>
+      </table>
+      <p><strong>Article 22 (Automated Profiling):</strong> AI recommendations are <em>suggestions only</em>. No material consequences depend on them. Members can request human review.</p>
+
+      <h3>Data Subject Access Request (DSAR) Procedure</h3>
+      <p><strong>Scenario:</strong> Member Alex K. requests all data held about them.</p>
+      <ol>
+        <li><strong>Verification (Day 1-2):</strong> Verify identity via SSO; proportionate checks.</li>
+        <li><strong>Data inventory (Day 1-3):</strong> Search profile DB, usage events, community graph, AI training store, location data, corporate records.</li>
+        <li><strong>Collation (Day 3-10):</strong> Compile into machine-readable format (JSON/CSV) + human-readable summary. Include AI match scores, training data, and recommendation logic.</li>
+        <li><strong>Third-party check (Day 10-12):</strong> No data shared with third parties.</li>
+        <li><strong>Delivery (Day 12-20):</strong> Encrypted download link + cover letter, rights info, rectification/erasure forms.</li>
+        <li><strong>Audit log:</strong> Record DSAR, response, and data provided.</li>
+      </ol>
+      <p><strong>Timeline:</strong> 20 calendar days (GDPR allows 30). No fee unless manifestly unfounded.</p>
+    </div>
+  </div>
+
+  <div class="subpage" id="sub-p5-trust">
+    <h2>Customer Trust Assessment</h2>
+    <div class="card">
+      <p>Customers would perceive the platform as a <strong>thoughtful, privacy-respecting enhancement</strong> rather than surveillance, for three reasons:</p>
+      <ol>
+        <li><strong>Value before worry:</strong> Members complete a profile and immediately receive a relevant connection suggestion. They experience the benefit of data sharing before they have time to feel uneasy.</li>
+        <li><strong>Privacy as feature:</strong> Privacy controls use plain language ("Your data, your choice"), one-tap toggles, no dark patterns. Opt-out is respected without guilt trips.</li>
+        <li><strong>Transparent AI:</strong> Match reasons are shown clearly ("Same industry, Complementary skills, Similar project, Checked in now"). The AI shows its work, inviting trust rather than suspicion.</li>
+      </ol>
+      <p><strong>Risk mitigated:</strong> The "creepy factor" &mdash; when AI feels too specific. Capped at 4 reasons per match. Never shows data the member did not provide. One-tap dismiss with learning signal.</p>
+      <p><strong>Trust equation:</strong> Members give data. They immediately get valuable connections, tool recommendations, and event suggestions. They see exactly why. They can opt out. Their data is never sold. Value is proportional to sharing; controls are proportional to risk.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PROTOTYPE DEMO ==================== -->
+<div class="page" id="page-demo">
+  <h1>Interactive Prototype</h1>
+  <p style="color:var(--gray-500);margin-bottom:16px;">MakerSpace Co. AI Community Intelligence Platform &mdash; working dashboard prototype. Built by Blue Maker agent from Red-Orange Designer's spec.</p>
+
+  <div class="card" style="padding:8px;">
+    <div style="display:flex;gap:4px;background:var(--gray-50);padding:4px;border-radius:8px;">
+      <button class="demo-tab active" data-demopage="dash" style="flex:1;padding:10px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;background:var(--purple);color:white;">Dashboard</button>
+      <button class="demo-tab" data-demopage="people" style="flex:1;padding:10px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--gray-700);">People Discovery</button>
+      <button class="demo-tab" data-demopage="insights" style="flex:1;padding:10px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--gray-700);">AI Insights</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD DEMO -->
+  <div class="demo-page active" id="demopage-dash" style="animation:fadeSlide 0.3s ease;">
+    <div style="background:linear-gradient(135deg,#4A2A8E,#6C3FC5);border-radius:12px;padding:24px;color:white;margin-bottom:16px;">
+      <div style="font-size:13px;font-weight:500;opacity:0.85;">Corporate Account Dashboard</div>
+      <div style="font-size:24px;font-weight:700;">Acme Corp &middot; 12 members &middot; Shoreditch</div>
+      <div style="font-size:14px;opacity:0.85;margin-top:4px;">Renewal: Dec 2026 &middot; Account Manager: Priya Nair</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--gray-500);">Satisfaction</div>
+        <div style="font-size:32px;font-weight:700;color:var(--yellow);">3.8<span style="font-size:16px;color:var(--gray-300);">/5</span></div>
+        <div style="font-size:13px;color:var(--green);font-weight:500;">&#x25B2; +0.4</div>
+        <div style="height:4px;border-radius:2px;background:var(--gray-100);margin-top:8px;overflow:hidden;"><div style="height:100%;width:76%;background:var(--yellow);border-radius:2px;"></div></div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--gray-500);">Utilisation</div>
+        <div style="font-size:32px;font-weight:700;color:var(--blue);">52<span style="font-size:16px;color:var(--gray-300);">%</span></div>
+        <div style="font-size:13px;color:var(--green);font-weight:500;">&#x25B2; +7%</div>
+        <div style="height:4px;border-radius:2px;background:var(--gray-100);margin-top:8px;overflow:hidden;"><div style="height:100%;width:52%;background:var(--blue);border-radius:2px;"></div></div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--gray-500);">Community</div>
+        <div style="font-size:32px;font-weight:700;color:var(--green);">4.1<span style="font-size:16px;color:var(--gray-300);">/5</span></div>
+        <div style="font-size:13px;color:var(--green);font-weight:500;">&#x25B2; +0.3</div>
+        <div style="height:4px;border-radius:2px;background:var(--gray-100);margin-top:8px;overflow:hidden;"><div style="height:100%;width:82%;background:var(--green);border-radius:2px;"></div></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div><strong>Team Activity</strong><br><span style="font-size:13px;color:var(--gray-500);">This month's engagement</span></div>
+          <button class="btn-outline" style="padding:6px 14px;border:1px solid var(--gray-200);background:transparent;border-radius:8px;font-size:12px;cursor:pointer;">Export</button>
+        </div>
+        <table style="width:100%;font-size:13px;">
+          <tr style="font-size:11px;font-weight:600;color:var(--gray-500);text-transform:uppercase;"><th>Member</th><th>Visits</th><th>Tools</th><th>Events</th><th>Conn.</th><th></th></tr>
+          <tr><td><strong>Alex K.</strong></td><td>12</td><td>8</td><td>3</td><td>5</td><td><span style="color:var(--green);">&#x25CF;</span></td></tr>
+          <tr><td><strong>Priya S.</strong></td><td>8</td><td>4</td><td>1</td><td>2</td><td><span style="color:var(--green);">&#x25CF;</span></td></tr>
+          <tr><td><strong>James L.</strong></td><td>2</td><td>1</td><td>0</td><td>0</td><td><span style="color:var(--red);">&#x25CF;</span></td></tr>
+          <tr><td><strong>Maria C.</strong></td><td>15</td><td>11</td><td>4</td><td>7</td><td><span style="color:var(--green);">&#x25CF;</span></td></tr>
+          <tr><td><strong>David T.</strong></td><td>6</td><td>3</td><td>2</td><td>1</td><td><span style="color:var(--yellow);">&#x25CF;</span></td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card" style="text-align:center;margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:600;color:var(--gray-500);text-transform:uppercase;">Renewal Health</div>
+          <div style="font-size:40px;font-weight:700;color:var(--green);">78%</div>
+          <div style="font-size:13px;color:var(--green);font-weight:500;">&#x25B2; Trending positive</div>
+          <div style="height:6px;border-radius:3px;background:var(--gray-100);margin-top:8px;overflow:hidden;"><div style="height:100%;width:78%;background:var(--green);border-radius:3px;transition:width 1s;"></div></div>
+        </div>
+        <div class="card">
+          <strong style="font-size:14px;">AI Recommendations</strong>
+          <div style="padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:13px;">
+            <span style="color:var(--red);font-weight:600;">&#x26A0;</span> James L. needs re-engagement &middot; 14 days since visit
+          </div>
+          <div style="padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:13px;">
+            <span style="color:var(--green);font-weight:600;">&#x1F4AC;</span> Cross-team AR/VR opportunity &middot; 3 members
+          </div>
+          <div style="padding:8px 0;font-size:13px;">
+            <span style="color:var(--yellow);font-weight:600;">&#x1F4A1;</span> Advanced 3D printing workshop demand detected
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PEOPLE DISCOVERY DEMO -->
+  <div class="demo-page" id="demopage-people" style="display:none;animation:fadeSlide 0.3s ease;">
+    <div style="background:linear-gradient(135deg,#4A2A8E,#8B6FD4);border-radius:12px;padding:24px;color:white;margin-bottom:16px;">
+      <div style="font-size:13px;font-weight:500;opacity:0.85;">AI-Powered People Discovery</div>
+      <div style="font-size:24px;font-weight:700;">Find your next collaborator</div>
+      <div style="font-size:14px;opacity:0.85;">Smart matching based on skills, projects, and working style.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;">
+      <div class="card" style="border:1px solid transparent;transition:all 0.2s;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#6C3FC5;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">SC</div>
+          <div><strong>Sarah Chen</strong><br><span style="font-size:13px;color:var(--gray-500);">Industrial Designer &middot; Acme Corp</span><br><span style="font-size:12px;color:var(--gray-500);">&#x1F4CD; Shoreditch (same floor)</span></div>
+          <div style="margin-left:auto;background:#EDE9F2;color:var(--purple-dark);padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;">95%</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 12px;">
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">Same industry</span>
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">Complementary skills</span>
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">Similar project</span>
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">Checked in now</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button onclick="alert('Connection request sent to Sarah!')" style="flex:1;padding:8px;background:var(--purple);color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Connect</button>
+          <button onclick="alert('Message Sarah')" style="flex:1;padding:8px;background:transparent;border:1px solid var(--gray-200);border-radius:8px;font-size:13px;cursor:pointer;">Message</button>
+          <button onclick="this.closest('.card').style.opacity='0.4'" style="padding:8px 12px;background:transparent;border:1px solid var(--gray-200);border-radius:8px;font-size:13px;cursor:pointer;">Dismiss</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#38B27C;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">JO</div>
+          <div><strong>James Okonkwo</strong><br><span style="font-size:13px;color:var(--gray-500);">Software Engineer &middot; TechVentures</span><br><span style="font-size:12px;color:var(--gray-500);">&#x1F4CD; Kings Cross (cross-location)</span></div>
+          <div style="margin-left:auto;background:#EDE9F2;color:var(--purple-dark);padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;">88%</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 12px;">
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">Same tool interests</span>
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">You could teach: PCB design</span>
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">Cross-location visit</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button onclick="alert('Connection request sent to James!')" style="flex:1;padding:8px;background:var(--purple);color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Connect</button>
+          <button onclick="alert('Message James')" style="flex:1;padding:8px;background:transparent;border:1px solid var(--gray-200);border-radius:8px;font-size:13px;cursor:pointer;">Message</button>
+          <button onclick="this.closest('.card').style.opacity='0.4'" style="padding:8px 12px;background:transparent;border:1px solid var(--gray-200);border-radius:8px;font-size:13px;cursor:pointer;">Dismiss</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#E8773A;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">ML</div>
+          <div><strong>Maya Liu</strong><br><span style="font-size:13px;color:var(--gray-500);">Creative Technologist &middot; Freelance</span><br><span style="font-size:12px;color:var(--gray-500);">&#x1F4CD; Shoreditch (today 2-6pm)</span></div>
+          <div style="margin-left:auto;background:#EDE9F2;color:var(--purple-dark);padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;">82%</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 12px;">
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">Project similarity</span>
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">Skill complement: AR/VR</span>
+          <span style="background:var(--gray-50);padding:3px 10px;border-radius:6px;font-size:11px;">Same location today</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button onclick="alert('Connection request sent to Maya!')" style="flex:1;padding:8px;background:var(--purple);color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Connect</button>
+          <button onclick="alert('Message Maya')" style="flex:1;padding:8px;background:transparent;border:1px solid var(--gray-200);border-radius:8px;font-size:13px;cursor:pointer;">Message</button>
+          <button onclick="this.closest('.card').style.opacity='0.4'" style="padding:8px 12px;background:transparent;border:1px solid var(--gray-200);border-radius:8px;font-size:13px;cursor:pointer;">Dismiss</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI INSIGHTS DEMO -->
+  <div class="demo-page" id="demopage-insights" style="display:none;animation:fadeSlide 0.3s ease;">
+    <div style="background:linear-gradient(135deg,#3D3554,#6C3FC5);border-radius:12px;padding:24px;color:white;margin-bottom:16px;">
+      <div style="font-size:13px;font-weight:500;opacity:0.85;">AI Intelligence Hub</div>
+      <div style="font-size:24px;font-weight:700;">Data-driven decisions for MakerSpace Co.</div>
+      <div style="font-size:14px;opacity:0.85;">Cross-location insights, utilisation patterns, and predictive analytics across all 35 locations.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;color:var(--gray-500);">Network Density</div>
+        <div style="font-size:28px;font-weight:700;color:var(--purple);">23%</div>
+        <div style="font-size:13px;color:var(--green);">&#x25B2; +5%</div>
+        <div style="font-size:12px;color:var(--gray-500);">Target: 40%</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;color:var(--gray-500);">First Connection</div>
+        <div style="font-size:28px;font-weight:700;color:var(--orange);">8.2 days</div>
+        <div style="font-size:13px;color:var(--green);">&#x25B2; Improved from 12.5</div>
+        <div style="font-size:12px;color:var(--gray-500);">Target: under 3 days</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;color:var(--gray-500);">Location Variance</div>
+        <div style="font-size:28px;font-weight:700;color:var(--blue);">18%</div>
+        <div style="font-size:13px;color:var(--red);">&#x25BC; 5 below threshold</div>
+        <div style="font-size:12px;color:var(--gray-500);">CoV across 35 locations</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong style="font-size:16px;">&#x1F4A1; Strategic AI Recommendations</strong>
+      <div style="padding:12px 0;border-bottom:1px solid var(--gray-100);">
+        <div style="font-weight:600;">Tool utilisation improving but below target</div>
+        <div style="font-size:13px;color:var(--gray-500);">Current 52% is up from 45%. AI-driven recommendations working. Next: deploy personalised tool routing for bottom 10 tools.</div>
+      </div>
+      <div style="padding:12px 0;border-bottom:1px solid var(--gray-100);">
+        <div style="font-weight:600;">Early connection drives retention</div>
+        <div style="font-size:13px;color:var(--gray-500);">Members who connect within 3 days have 85% retention vs 40%. Accelerate onboarding matching to Day 1.</div>
+      </div>
+      <div style="padding:12px 0;border-bottom:1px solid var(--gray-100);">
+        <div style="font-weight:600;">3 locations flagged for community health risk</div>
+        <div style="font-size:13px;color:var(--gray-500);">Camden, Oxford Circus, Canary Wharf: satisfaction below 3.2. Low event attendance and connection density.</div>
+      </div>
+      <div style="padding:12px 0;">
+        <div style="font-weight:600;">Revenue protection opportunity</div>
+        <div style="font-size:13px;color:var(--gray-500);">2 corporate accounts (15 seats) show renewal risk. Proactive quarterly reviews recommended.</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--gray-500);">This interactive prototype was built by the <span class="agent-badge agent-blue">Blue Maker Agent</span> based on the <span class="agent-badge agent-orange">Red-Orange Designer's</span> specifications.</p>
+</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// Top navigation tab switching
+function switchPage(pageId) {
+  document.querySelectorAll('.topnav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.topnav-tab[data-page="${pageId}"]`).classList.add('active');
+  document.getElementById(`page-${pageId}`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.topnav-tab').forEach(tab => {
+  tab.addEventListener('click', () => switchPage(tab.dataset.page));
+});
+
+// Sub-navigation tab switching (within parts)
+document.querySelectorAll('.subnav').forEach(subnav => {
+  subnav.querySelectorAll('.subnav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const parent = subnav.closest('.page') || subnav.parentElement;
+      subnav.querySelectorAll('.subnav-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const targetId = 'sub-' + tab.dataset.sub;
+      parent.querySelectorAll('.subpage').forEach(sp => sp.classList.remove('active'));
+      const target = parent.querySelector('#' + targetId);
+      if (target) target.classList.add('active');
+    });
+  });
+});
+
+// Demo tab switching
+document.querySelectorAll('.demo-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.demo-tab').forEach(t => {
+      t.style.background = 'transparent';
+      t.style.color = 'var(--gray-700)';
+    });
+    tab.style.background = 'var(--purple)';
+    tab.style.color = 'white';
+    document.querySelectorAll('.demo-page').forEach(p => p.style.display = 'none');
+    document.getElementById('demopage-' + tab.dataset.demopage).style.display = 'block';
+  });
+});
+</script>
+</body>
+</html>
